@@ -1,0 +1,391 @@
+Yeh lijiye aapka complete code, jisme college ka naam animated bhi hai aur "Developed by a Pharmacy Student" ka tag bhi properly add kar diya gaya hai:
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUSB Academic Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            darkbg: '#020617',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      overflow-x: hidden;
+    }
+    .cinema-container { perspective: 1200px; display: flex; justify-content: center; flex-wrap: wrap; }
+    .letter {
+      display: inline-block;
+      opacity: 0;
+      animation: slowmoFly 2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+    @keyframes slowmoFly {
+      0% { opacity: 0; transform: translate3d(var(--x), var(--y), -300px) scale(0.5); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .title-glow {
+      text-shadow: 0 0 25px rgba(99, 102, 241, 0.6), 0 0 40px rgba(99, 102, 241, 0.4);
+    }
+    .news-card { transition: all 0.3s ease; }
+    .news-card:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.8); }
+    .hub-badge {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+    }
+    .cusb-logo-container {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(99, 102, 241, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(79, 70, 229, 0.3);
+      flex-shrink: 0;
+    }
+    .cusb-logo-img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(236, 72, 153, 0.8); }
+    }
+    .pharmacy-special-card {
+      animation: pulseGlow 3s infinite;
+      background: linear-gradient(135deg, rgba(253, 242, 248, 0.95) 0%, rgba(244, 114, 182, 0.15) 100%);
+    }
+    .dark .pharmacy-special-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(88, 28, 135, 0.25) 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white min-h-screen flex flex-col justify-between transition-colors duration-300">
+
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-2">
+      
+      <div class="flex items-center space-x-3">
+        <div class="cusb-logo-container bg-white dark:bg-slate-900">
+          <img src="https://upload.wikimedia.org/wikipedia/en/2/22/Central_University_of_South_Bihar_logo.png" alt="CUSB Logo" class="cusb-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span style="display:none;" class="text-slate-900 dark:text-white font-black text-xs">CUSB</span>
+        </div>
+        <div>
+          <h1 class="text-xs sm:text-sm font-black tracking-tight flex items-center gap-1.5 flex-wrap">
+            CUSB <span class="text-[10px] bg-indigo-600/20 text-indigo-600 dark:text-indigo-200 px-2 py-0.5 rounded-full border border-indigo-500/30 font-black">Academic Hub</span>
+          </h1>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold tracking-wide">Central University of South Bihar</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Developed by Pharmacy Student Tag -->
+        <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-300 border border-pink-500/25">
+          💊 Crafted by Pharmacy Student
+        </span>
+
+        <button onclick="openBookmarksModal()" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer text-xs" title="Saved Bookmarks">
+          🔖 <span id="bookmark-count" class="absolute -top-1 -right-1 bg-indigo-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer text-xs" title="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button onclick="openUploadModal()" class="hub-badge text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-md flex items-center gap-1 cursor-pointer hover:scale-105">
+          <span>+</span> <span class="hidden sm:inline">Submit Notes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 flex-1 w-full">
+    
+    <div class="text-center space-y-4 mb-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-black shadow-inner">
+        <div class="w-3.5 h-3.5 rounded-full flex items-center justify-center overflow-hidden">
+          <img src="https://upload.wikimedia.org/wikipedia/en/2/22/Central_University_of_South_Bihar_logo.png" class="w-full h-full object-contain" alt="CUSB">
+        </div>
+        <span class="tracking-wide">CENTRAL UNIVERSITY OF SOUTH BIHAR (CUSB)</span>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <!-- Cinematic Animated Title -->
+        <h2 id="cinematic-title" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-tight cinema-container title-glow"></h2>
+        <p class="text-slate-600 dark:text-slate-400 font-extrabold text-[11px] sm:text-xs mt-2 tracking-widest uppercase">
+          Centralized Notes & Question Bank System
+        </p>
+      </div>
+
+      <!-- Mobile friendly student credit badge -->
+      <div class="inline-block md:hidden">
+        <span class="inline-flex items-center gap-1 text-[10px] font-bold px-3 py-1 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-300 border border-pink-500/25">
+          💊 Developed by a Pharmacy Student
+        </span>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-400 text-xs max-w-2xl mx-auto leading-relaxed font-semibold">
+        Select your department, course or search directly below to access notes, practical manuals, assignments, syllabi, and PYQs.
+      </p>
+
+      <div class="max-w-xl mx-auto mt-4 relative">
+        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 text-xs">🔍</span>
+        <input type="text" id="live-search" oninput="handleGlobalSearch(this.value)" placeholder="Search subjects, notes, syllabus, pharmacy topics..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 font-semibold shadow-md transition">
+      </div>
+    </div>
+
+    <div id="search-results-container" class="hidden max-w-4xl mx-auto mb-8 space-y-3">
+      <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">Search Results</h3>
+        <button onclick="clearSearch()" class="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold cursor-pointer">Clear ✕</button>
+      </div>
+      <div id="search-results-list" class="grid grid-cols-1 gap-3"></div>
+    </div>
+
+    <div id="home-top-content" class="space-y-6 max-w-5xl mx-auto mb-8">
+      
+      <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center gap-3.5">
+          <span class="text-lg p-2.5 bg-indigo-600/10 dark:bg-indigo-600/25 rounded-xl border border-indigo-500/30 shrink-0">📢</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="text-[11px] font-black text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">Latest Update</h4>
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">UPDATED</span>
+            </div>
+            <p class="text-xs font-bold mt-0.5">Pharmacognosy Chapter-1 notes added successfully under 1st Year Notes.</p>
+          </div>
+        </div>
+        <button onclick="selectDepartment('Pharmacy (D.Pharm / B.Pharm)')" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl transition shadow-md whitespace-nowrap cursor-pointer w-full sm:w-auto text-center">
+          View Materials →
+        </button>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+        <div class="flex items-center justify-between mb-3.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
+            <span>📰</span> Important News & Announcements
+          </h3>
+          <span class="text-[10px] text-emerald-500 font-bold bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">● Live Updates</span>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+          
+          <div class="news-card pharmacy-special-card border border-pink-500/50 p-3.5 rounded-xl flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-pink-500/20 dark:bg-pink-500/30 text-pink-700 dark:text-pink-300 px-2 py-0.5 rounded border border-pink-500/40 animate-pulse">🎭 25 AUG</span>
+                <span class="text-[10px] text-pink-700 dark:text-pink-400 font-extrabold">Special</span>
+              </div>
+              <h5 class="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1">
+                <span>💊</span> World Pharmacy Day Natak!
+              </h5>
+              <p class="text-[10px] text-slate-700 dark:text-pink-200/90 mt-1 font-bold leading-relaxed">
+                Exciting <strong class="underline">Nukkad Natak</strong> performance by Pharmacy students on 25th August at University Auditorium! 🎉
+              </p>
+            </div>
+            <span class="text-[9px] text-pink-700 dark:text-pink-300 font-extrabold mt-3 pt-2 border-t border-pink-300/40 dark:border-pink-900/40 flex items-center gap-1">
+              <span>📍</span> University Auditorium
+            </span>
+          </div>
+
+          <div class="news-card bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">EXAMS</span>
+                <span class="text-[10px] text-slate-500 font-semibold">New</span>
+              </div>
+              <h5 class="text-xs font-bold">Mid-Semester Exam Schedule</h5>
+              <p class="text-[10px] text-slate-500 dark:text-slate-300 mt-1 font-semibold leading-relaxed">Check department notice boards for upcoming test dates.</p>
+            </div>
+            <span class="text-[9px] text-slate-400 font-bold mt-3 pt-2 border-t border-slate-200 dark:border-slate-900">📅 Updated Today</span>
+          </div>
+
+          <div class="news-card bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-sky-500/20 text-sky-600 dark:text-sky-300 px-2 py-0.5 rounded border border-sky-500/30">NOTICE</span>
+                <span class="text-[10px] text-slate-500 font-semibold">Info</span>
+              </div>
+              <h5 class="text-xs font-bold">Practical Lab Manuals</h5>
+              <p class="text-[10px] text-slate-500 dark:text-slate-300 mt-1 font-semibold leading-relaxed">New practical record files uploaded for Pharmacy & Science.</p>
+            </div>
+            <span class="text-[9px] text-slate-400 font-bold mt-3 pt-2 border-t border-slate-200 dark:border-slate-900">🧪 Lab Section</span>
+          </div>
+
+          <div class="news-card bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-amber-500/20 text-amber-600 dark:text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">DEADLINE</span>
+                <span class="text-[10px] text-slate-500 font-semibold">Alert</span>
+              </div>
+              <h5 class="text-xs font-bold">Assignment Submission</h5>
+              <p class="text-[10px] text-slate-500 dark:text-slate-300 mt-1 font-semibold leading-relaxed">Submit hard copies to respective faculty before due date.</p>
+            </div>
+            <span class="text-[9px] text-slate-400 font-bold mt-3 pt-2 border-t border-slate-200 dark:border-slate-900">⏰ This Week</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div id="breadcrumb" class="mt-4 hidden items-center gap-2 text-xs text-slate-500 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800 pb-3 font-bold flex-wrap">
+      <button onclick="resetToDepartments()" class="hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer">Departments</button>
+      <span id="crumb1" class="hidden">/ <span id="crumbDept" class="text-slate-900 dark:text-white"></span></span>
+      <span id="crumbSubDept" class="hidden">/ <span id="crumbSubDeptName" class="text-indigo-600 dark:text-indigo-300"></span></span>
+      <span id="crumbYear" class="hidden">/ <span id="crumbYearName" class="text-sky-600 dark:text-sky-300"></span></span>
+      <span id="crumb2" class="hidden">/ <span id="crumbCategory" class="text-indigo-500"></span></span>
+    </div>
+
+    <div id="step-departments" class="mt-2">
+      <h3 class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-4">Select Department & Course</h3>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3 max-w-5xl mx-auto">
+        
+        <div onclick="selectDepartment('Pharmacy (D.Pharm / B.Pharm)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">💊</div>
+          <h4 class="text-xs font-black leading-tight">Pharmacy</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">Diploma / Masters / PhD</p>
+        </div>
+
+        <div onclick="selectDepartment('Agriculture (B.Sc Hons)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">🌾</div>
+          <h4 class="text-xs font-black leading-tight">Agriculture</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">B.Sc. (Hons.) Agri</p>
+        </div>
+
+        <div onclick="selectDepartment('Computer Science (B.Tech / BCA / MCA)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">💻</div>
+          <h4 class="text-xs font-black leading-tight">Computer Science</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">B.Tech / BCA / MCA</p>
+        </div>
+
+        <div onclick="selectDepartment('Law Studies (BA.LL.B / LL.M)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">⚖️</div>
+          <h4 class="text-xs font-black leading-tight">Law Studies</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">BA.LL.B / LL.M</p>
+        </div>
+
+        <div onclick="selectDepartment('Mass Communication (BJMC / MJMC)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">🎙️</div>
+          <h4 class="text-xs font-black leading-tight">Mass Comm</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">BJMC / MJMC</p>
+        </div>
+
+        <div onclick="selectDepartment('Biotechnology (B.Sc / M.Sc Biotech)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">🧬</div>
+          <h4 class="text-xs font-black leading-tight">Biotechnology</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">B.Sc / M.Sc Biotech</p>
+        </div>
+
+        <div onclick="selectDepartment('Physics (B.Sc / M.Sc Physics)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">⚛️</div>
+          <h4 class="text-xs font-black leading-tight">Physics</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">B.Sc / M.Sc Physics</p>
+        </div>
+
+        <div onclick="selectDepartment('Management (MBA / BBA)')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 p-3.5 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group shadow-sm">
+          <div class="w-8 h-8 bg-indigo-600/10 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2 text-sm group-hover:bg-indigo-600 group-hover:text-white transition">📊</div>
+          <h4 class="text-xs font-black leading-tight">Management</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-semibold">MBA / BBA</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Dynamic sections placeholder -->
+    <div id="step-subdepartments" class="mt-4 hidden"></div>
+    <div id="step-years" class="mt-4 hidden"></div>
+    <div id="step-categories" class="mt-4 hidden"></div>
+    <div id="step-materials" class="mt-4 hidden"></div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p class="font-bold">CUSB Academic Hub &copy; 2026 — Central University of South Bihar</p>
+    <p class="text-[10px] text-pink-600 dark:text-pink-400 font-extrabold mt-1">💊 Proudly Developed by a Pharmacy Student</p>
+  </footer>
+
+  <script>
+    // Cinematic Title Animation Script
+    const titleText = "CUSB Academic Hub";
+    const container = document.getElementById('cinematic-title');
+    
+    function renderTitle() {
+      container.innerHTML = '';
+      [...titleText].forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        const randomX = (Math.random() - 0.5) * 400;
+        const randomY = (Math.random() - 0.5) * 400;
+        span.style.setProperty('--x', `${randomX}px`);
+        span.style.setProperty('--y', `${randomY}px`);
+        span.style.animationDelay = `${i * 0.08}s`;
+        container.appendChild(span);
+      });
+    }
+    renderTitle();
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.textContent = html.classList.contains('dark') ? '🌙' : '☀️';
+    }
+
+    function selectDepartment(dept) {
+      document.getElementById('step-departments').classList.add('hidden');
+      document.getElementById('home-top-content').classList.add('hidden');
+      document.getElementById('breadcrumb').classList.remove('hidden');
+      document.getElementById('breadcrumb').classList.add('flex');
+      document.getElementById('crumb1').classList.remove('hidden');
+      document.getElementById('crumbDept').textContent = dept;
+    }
+
+    function resetToDepartments() {
+      document.getElementById('step-departments').classList.remove('hidden');
+      document.getElementById('home-top-content').classList.remove('hidden');
+      document.getElementById('breadcrumb').classList.add('hidden');
+      document.getElementById('breadcrumb').classList.remove('flex');
+      document.getElementById('crumb1').classList.add('hidden');
+      document.getElementById('crumbSubDept').classList.add('hidden');
+      document.getElementById('crumbYear').classList.add('hidden');
+      document.getElementById('crumb2').classList.add('hidden');
+    }
+
+    function handleGlobalSearch(query) {
+      const container = document.getElementById('search-results-container');
+      const list = document.getElementById('search-results-list');
+      if (!query.trim()) {
+        container.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      container.classList.remove('hidden');
+      list.innerHTML = `<div class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-500 font-semibold">Searching for "${query}" across all notes & modules...</div>`;
+    }
+
+    function clearSearch() {
+      document.getElementById('live-search').value = '';
+      document.getElementById('search-results-container').classList.add('hidden');
+    }
+
+    function openBookmarksModal() {
+      alert("Bookmarks panel will open here!");
+    }
+
+    function openUploadModal() {
+      alert("Note submission portal will open here!");
+    }
+  </script>
+</body>
+</html>
+
